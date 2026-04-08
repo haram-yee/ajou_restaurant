@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "name": "원천동 순대국밥",
+    "category": "한식",
+    "image_url": "https://via.placeholder.com/400x225/fef3c7/92400e?text=%EC%88%9C%EB%8C%80%EA%B5%AD%EB%B0%A5",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "09:00", "close": "21:00", "break_start": null, "break_end": null },
+      "tue": { "open": "09:00", "close": "21:00", "break_start": null, "break_end": null },
+      "wed": { "open": "09:00", "close": "21:00", "break_start": null, "break_end": null },
+      "thu": { "open": "09:00", "close": "21:00", "break_start": null, "break_end": null },
+      "fri": { "open": "09:00", "close": "21:00", "break_start": null, "break_end": null },
+      "sat": { "open": "09:00", "close": "18:00", "break_start": null, "break_end": null },
+      "sun": null
+    }
+  },
+  {
+    "id": 2,
+    "name": "아주 돈까스",
+    "category": "일식",
+    "image_url": "https://via.placeholder.com/400x225/fce7f3/9d174d?text=%EB%8F%88%EA%B9%8C%EC%8A%A4",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "tue": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "wed": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "thu": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "fri": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "sat": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "sun": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" }
+    }
+  },
+  {
+    "id": 3,
+    "name": "정문 짬뽕집",
+    "category": "중식",
+    "image_url": "https://via.placeholder.com/400x225/fee2e2/991b1b?text=%EC%A7%AC%EB%BD%95",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "10:30", "close": "21:30", "break_start": null, "break_end": null },
+      "tue": { "open": "10:30", "close": "21:30", "break_start": null, "break_end": null },
+      "wed": { "open": "10:30", "close": "21:30", "break_start": null, "break_end": null },
+      "thu": { "open": "10:30", "close": "21:30", "break_start": null, "break_end": null },
+      "fri": { "open": "10:30", "close": "21:30", "break_start": null, "break_end": null },
+      "sat": { "open": "10:30", "close": "21:30", "break_start": null, "break_end": null },
+      "sun": null
+    }
+  },
+  {
+    "id": 4,
+    "name": "파스타 하우스",
+    "category": "양식",
+    "image_url": "https://via.placeholder.com/400x225/e0e7ff/3730a3?text=%ED%8C%8C%EC%8A%A4%ED%83%80",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "11:30", "close": "22:00", "break_start": "15:30", "break_end": "17:30" },
+      "tue": { "open": "11:30", "close": "22:00", "break_start": "15:30", "break_end": "17:30" },
+      "wed": { "open": "11:30", "close": "22:00", "break_start": "15:30", "break_end": "17:30" },
+      "thu": { "open": "11:30", "close": "22:00", "break_start": "15:30", "break_end": "17:30" },
+      "fri": { "open": "11:30", "close": "23:00", "break_start": null, "break_end": null },
+      "sat": { "open": "11:30", "close": "23:00", "break_start": null, "break_end": null },
+      "sun": { "open": "12:00", "close": "21:00", "break_start": null, "break_end": null }
+    }
+  },
+  {
+    "id": 5,
+    "name": "스시 오마카세 아주",
+    "category": "일식",
+    "image_url": "https://via.placeholder.com/400x225/d1fae5/065f46?text=%EC%8A%A4%EC%8B%9C",
+    "weight": 1,
+    "hours": {
+      "mon": null,
+      "tue": { "open": "12:00", "close": "22:00", "break_start": "15:00", "break_end": "17:00" },
+      "wed": { "open": "12:00", "close": "22:00", "break_start": "15:00", "break_end": "17:00" },
+      "thu": { "open": "12:00", "close": "22:00", "break_start": "15:00", "break_end": "17:00" },
+      "fri": { "open": "12:00", "close": "22:00", "break_start": "15:00", "break_end": "17:00" },
+      "sat": { "open": "12:00", "close": "22:00", "break_start": "15:00", "break_end": "17:00" },
+      "sun": { "open": "12:00", "close": "20:00", "break_start": null, "break_end": null }
+    }
+  },
+  {
+    "id": 6,
+    "name": "삼겹살 명가",
+    "category": "한식",
+    "image_url": "https://via.placeholder.com/400x225/fef9c3/713f12?text=%EC%82%BC%EA%B2%B9%EC%82%B4",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "16:00", "close": "23:00", "break_start": null, "break_end": null },
+      "tue": { "open": "16:00", "close": "23:00", "break_start": null, "break_end": null },
+      "wed": { "open": "16:00", "close": "23:00", "break_start": null, "break_end": null },
+      "thu": { "open": "16:00", "close": "23:00", "break_start": null, "break_end": null },
+      "fri": { "open": "16:00", "close": "00:00", "break_start": null, "break_end": null },
+      "sat": { "open": "15:00", "close": "00:00", "break_start": null, "break_end": null },
+      "sun": { "open": "15:00", "close": "22:00", "break_start": null, "break_end": null }
+    }
+  },
+  {
+    "id": 7,
+    "name": "버거킹 아주대점",
+    "category": "양식",
+    "image_url": "https://via.placeholder.com/400x225/fde68a/78350f?text=%EB%B2%84%EA%B1%B0",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "09:00", "close": "23:00", "break_start": null, "break_end": null },
+      "tue": { "open": "09:00", "close": "23:00", "break_start": null, "break_end": null },
+      "wed": { "open": "09:00", "close": "23:00", "break_start": null, "break_end": null },
+      "thu": { "open": "09:00", "close": "23:00", "break_start": null, "break_end": null },
+      "fri": { "open": "09:00", "close": "23:00", "break_start": null, "break_end": null },
+      "sat": { "open": "09:00", "close": "23:00", "break_start": null, "break_end": null },
+      "sun": { "open": "09:00", "close": "23:00", "break_start": null, "break_end": null }
+    }
+  },
+  {
+    "id": 8,
+    "name": "원천 칼국수",
+    "category": "한식",
+    "image_url": "https://via.placeholder.com/400x225/e0f2fe/0c4a6e?text=%EC%B9%BC%EA%B5%AD%EC%88%98",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "10:00", "close": "20:00", "break_start": "14:30", "break_end": "16:00" },
+      "tue": { "open": "10:00", "close": "20:00", "break_start": "14:30", "break_end": "16:00" },
+      "wed": null,
+      "thu": { "open": "10:00", "close": "20:00", "break_start": "14:30", "break_end": "16:00" },
+      "fri": { "open": "10:00", "close": "20:00", "break_start": "14:30", "break_end": "16:00" },
+      "sat": { "open": "10:00", "close": "20:00", "break_start": null, "break_end": null },
+      "sun": null
+    }
+  },
+  {
+    "id": 9,
+    "name": "마라탕 천국",
+    "category": "중식",
+    "image_url": "https://via.placeholder.com/400x225/fce7f3/831843?text=%EB%A7%88%EB%9D%BC%ED%83%95",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "11:00", "close": "22:00", "break_start": null, "break_end": null },
+      "tue": { "open": "11:00", "close": "22:00", "break_start": null, "break_end": null },
+      "wed": { "open": "11:00", "close": "22:00", "break_start": null, "break_end": null },
+      "thu": { "open": "11:00", "close": "22:00", "break_start": null, "break_end": null },
+      "fri": { "open": "11:00", "close": "23:00", "break_start": null, "break_end": null },
+      "sat": { "open": "11:00", "close": "23:00", "break_start": null, "break_end": null },
+      "sun": { "open": "12:00", "close": "21:00", "break_start": null, "break_end": null }
+    }
+  },
+  {
+    "id": 10,
+    "name": "치킨 앤 맥주",
+    "category": "한식",
+    "image_url": "https://via.placeholder.com/400x225/fef3c7/92400e?text=%EC%B9%98%ED%82%A8",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "17:00", "close": "01:00", "break_start": null, "break_end": null },
+      "tue": { "open": "17:00", "close": "01:00", "break_start": null, "break_end": null },
+      "wed": { "open": "17:00", "close": "01:00", "break_start": null, "break_end": null },
+      "thu": { "open": "17:00", "close": "01:00", "break_start": null, "break_end": null },
+      "fri": { "open": "17:00", "close": "02:00", "break_start": null, "break_end": null },
+      "sat": { "open": "16:00", "close": "02:00", "break_start": null, "break_end": null },
+      "sun": { "open": "16:00", "close": "00:00", "break_start": null, "break_end": null }
+    }
+  },
+  {
+    "id": 11,
+    "name": "명동 칼국수 본점",
+    "category": "한식",
+    "image_url": "https://via.placeholder.com/400x225/f0fdf4/14532d?text=%EC%B9%BC%EA%B5%AD%EC%88%98",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "tue": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "wed": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "thu": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "fri": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "sat": { "open": "11:00", "close": "21:00", "break_start": "15:00", "break_end": "17:00" },
+      "sun": null
+    }
+  },
+  {
+    "id": 12,
+    "name": "이탈리안 키친",
+    "category": "양식",
+    "image_url": "https://via.placeholder.com/400x225/ede9fe/4c1d95?text=%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%88",
+    "weight": 1,
+    "hours": {
+      "mon": { "open": "11:30", "close": "21:30", "break_start": "15:00", "break_end": "17:30" },
+      "tue": { "open": "11:30", "close": "21:30", "break_start": "15:00", "break_end": "17:30" },
+      "wed": { "open": "11:30", "close": "21:30", "break_start": "15:00", "break_end": "17:30" },
+      "thu": { "open": "11:30", "close": "21:30", "break_start": "15:00", "break_end": "17:30" },
+      "fri": { "open": "11:30", "close": "22:00", "break_start": null, "break_end": null },
+      "sat": { "open": "11:30", "close": "22:00", "break_start": null, "break_end": null },
+      "sun": null
+    }
+  }
+]
