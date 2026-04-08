@@ -1,14 +1,283 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <title>아주대 정문 맛집 추천</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .skeleton { animation: pulse 1.5s ease-in-out infinite; }
+  </style>
 </head>
-<body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+<body class="bg-gradient-to-b from-orange-50 to-gray-50 min-h-screen">
+
+  <!-- 헤더 -->
+  <header class="bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-5 text-center">
+      <h1 class="text-2xl font-extrabold text-gray-900 tracking-tight">🏫 아주대 정문 맛집 추천</h1>
+      <p class="text-sm text-gray-500 mt-1">지금 영업 중인 근처 맛집을 찾아드려요</p>
+    </div>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- 필터 바 -->
+    <div class="flex flex-wrap gap-4 items-center justify-center bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-sm font-medium text-gray-500 whitespace-nowrap">음식 종류</span>
+        <div class="flex gap-1" id="categoryFilter">
+          <button data-cat="전체"   class="filter-btn cat-btn active-cat px-3 py-1.5 rounded-full text-sm font-medium transition-all">전체</button>
+          <button data-cat="한식"   class="filter-btn cat-btn px-3 py-1.5 rounded-full text-sm font-medium transition-all">한식</button>
+          <button data-cat="양식"   class="filter-btn cat-btn px-3 py-1.5 rounded-full text-sm font-medium transition-all">양식</button>
+          <button data-cat="중식"   class="filter-btn cat-btn px-3 py-1.5 rounded-full text-sm font-medium transition-all">중식</button>
+          <button data-cat="일식"   class="filter-btn cat-btn px-3 py-1.5 rounded-full text-sm font-medium transition-all">일식</button>
+        </div>
+      </div>
+      <div class="h-5 w-px bg-gray-200 hidden sm:block"></div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-sm font-medium text-gray-500 whitespace-nowrap">영업 상태</span>
+        <div class="flex gap-1" id="statusFilter">
+          <button data-status="영업중" class="filter-btn sta-btn active-sta px-3 py-1.5 rounded-full text-sm font-medium transition-all">영업중</button>
+          <button data-status="전체"  class="filter-btn sta-btn px-3 py-1.5 rounded-full text-sm font-medium transition-all">전체</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 추천 버튼 -->
+    <div class="flex justify-center">
+      <button id="recommendBtn"
+        class="flex items-center gap-3 px-10 py-5 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white text-xl font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 select-none">
+        <span class="text-2xl">🍽️</span>추천받기
+      </button>
+    </div>
+
+    <!-- 결과 영역 -->
+    <div id="resultsSection" class="hidden space-y-4">
+      <div id="resultHeader" class="flex items-center gap-2"></div>
+      <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="emptyMsg" class="hidden text-center py-16 text-gray-400">
+        <p class="text-5xl mb-4">😔</p>
+        <p class="text-base font-medium" id="emptyText"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+  // ─── 데이터 ─────────────────────────────────────────────
+  const RESTAURANTS = [
+    { id:1,  name:"원천동 순대국밥",     category:"한식", image_url:"", weight:1,
+      hours:{ mon:{open:"09:00",close:"21:00",break_start:null,break_end:null}, tue:{open:"09:00",close:"21:00",break_start:null,break_end:null}, wed:{open:"09:00",close:"21:00",break_start:null,break_end:null}, thu:{open:"09:00",close:"21:00",break_start:null,break_end:null}, fri:{open:"09:00",close:"21:00",break_start:null,break_end:null}, sat:{open:"09:00",close:"18:00",break_start:null,break_end:null}, sun:null }},
+    { id:2,  name:"아주 돈까스",         category:"일식", image_url:"", weight:1,
+      hours:{ mon:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, tue:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, wed:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, thu:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, fri:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, sat:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, sun:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"} }},
+    { id:3,  name:"정문 짬뽕집",         category:"중식", image_url:"", weight:1,
+      hours:{ mon:{open:"10:30",close:"21:30",break_start:null,break_end:null}, tue:{open:"10:30",close:"21:30",break_start:null,break_end:null}, wed:{open:"10:30",close:"21:30",break_start:null,break_end:null}, thu:{open:"10:30",close:"21:30",break_start:null,break_end:null}, fri:{open:"10:30",close:"21:30",break_start:null,break_end:null}, sat:{open:"10:30",close:"21:30",break_start:null,break_end:null}, sun:null }},
+    { id:4,  name:"파스타 하우스",        category:"양식", image_url:"", weight:1,
+      hours:{ mon:{open:"11:30",close:"22:00",break_start:"15:30",break_end:"17:30"}, tue:{open:"11:30",close:"22:00",break_start:"15:30",break_end:"17:30"}, wed:{open:"11:30",close:"22:00",break_start:"15:30",break_end:"17:30"}, thu:{open:"11:30",close:"22:00",break_start:"15:30",break_end:"17:30"}, fri:{open:"11:30",close:"23:00",break_start:null,break_end:null}, sat:{open:"11:30",close:"23:00",break_start:null,break_end:null}, sun:{open:"12:00",close:"21:00",break_start:null,break_end:null} }},
+    { id:5,  name:"스시 오마카세 아주",   category:"일식", image_url:"", weight:1,
+      hours:{ mon:null, tue:{open:"12:00",close:"22:00",break_start:"15:00",break_end:"17:00"}, wed:{open:"12:00",close:"22:00",break_start:"15:00",break_end:"17:00"}, thu:{open:"12:00",close:"22:00",break_start:"15:00",break_end:"17:00"}, fri:{open:"12:00",close:"22:00",break_start:"15:00",break_end:"17:00"}, sat:{open:"12:00",close:"22:00",break_start:"15:00",break_end:"17:00"}, sun:{open:"12:00",close:"20:00",break_start:null,break_end:null} }},
+    { id:6,  name:"삼겹살 명가",         category:"한식", image_url:"", weight:1,
+      hours:{ mon:{open:"16:00",close:"23:00",break_start:null,break_end:null}, tue:{open:"16:00",close:"23:00",break_start:null,break_end:null}, wed:{open:"16:00",close:"23:00",break_start:null,break_end:null}, thu:{open:"16:00",close:"23:00",break_start:null,break_end:null}, fri:{open:"16:00",close:"24:00",break_start:null,break_end:null}, sat:{open:"15:00",close:"24:00",break_start:null,break_end:null}, sun:{open:"15:00",close:"22:00",break_start:null,break_end:null} }},
+    { id:7,  name:"버거킹 아주대점",      category:"양식", image_url:"", weight:1,
+      hours:{ mon:{open:"09:00",close:"23:00",break_start:null,break_end:null}, tue:{open:"09:00",close:"23:00",break_start:null,break_end:null}, wed:{open:"09:00",close:"23:00",break_start:null,break_end:null}, thu:{open:"09:00",close:"23:00",break_start:null,break_end:null}, fri:{open:"09:00",close:"23:00",break_start:null,break_end:null}, sat:{open:"09:00",close:"23:00",break_start:null,break_end:null}, sun:{open:"09:00",close:"23:00",break_start:null,break_end:null} }},
+    { id:8,  name:"원천 칼국수",          category:"한식", image_url:"", weight:1,
+      hours:{ mon:{open:"10:00",close:"20:00",break_start:"14:30",break_end:"16:00"}, tue:{open:"10:00",close:"20:00",break_start:"14:30",break_end:"16:00"}, wed:null, thu:{open:"10:00",close:"20:00",break_start:"14:30",break_end:"16:00"}, fri:{open:"10:00",close:"20:00",break_start:"14:30",break_end:"16:00"}, sat:{open:"10:00",close:"20:00",break_start:null,break_end:null}, sun:null }},
+    { id:9,  name:"마라탕 천국",          category:"중식", image_url:"", weight:1,
+      hours:{ mon:{open:"11:00",close:"22:00",break_start:null,break_end:null}, tue:{open:"11:00",close:"22:00",break_start:null,break_end:null}, wed:{open:"11:00",close:"22:00",break_start:null,break_end:null}, thu:{open:"11:00",close:"22:00",break_start:null,break_end:null}, fri:{open:"11:00",close:"23:00",break_start:null,break_end:null}, sat:{open:"11:00",close:"23:00",break_start:null,break_end:null}, sun:{open:"12:00",close:"21:00",break_start:null,break_end:null} }},
+    { id:10, name:"치킨 앤 맥주",         category:"한식", image_url:"", weight:1,
+      hours:{ mon:{open:"17:00",close:"25:00",break_start:null,break_end:null}, tue:{open:"17:00",close:"25:00",break_start:null,break_end:null}, wed:{open:"17:00",close:"25:00",break_start:null,break_end:null}, thu:{open:"17:00",close:"25:00",break_start:null,break_end:null}, fri:{open:"17:00",close:"26:00",break_start:null,break_end:null}, sat:{open:"16:00",close:"26:00",break_start:null,break_end:null}, sun:{open:"16:00",close:"24:00",break_start:null,break_end:null} }},
+    { id:11, name:"명동 칼국수 본점",     category:"한식", image_url:"", weight:1,
+      hours:{ mon:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, tue:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, wed:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, thu:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, fri:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, sat:{open:"11:00",close:"21:00",break_start:"15:00",break_end:"17:00"}, sun:null }},
+    { id:12, name:"이탈리안 키친",        category:"양식", image_url:"", weight:1,
+      hours:{ mon:{open:"11:30",close:"21:30",break_start:"15:00",break_end:"17:30"}, tue:{open:"11:30",close:"21:30",break_start:"15:00",break_end:"17:30"}, wed:{open:"11:30",close:"21:30",break_start:"15:00",break_end:"17:30"}, thu:{open:"11:30",close:"21:30",break_start:"15:00",break_end:"17:30"}, fri:{open:"11:30",close:"22:00",break_start:null,break_end:null}, sat:{open:"11:30",close:"22:00",break_start:null,break_end:null}, sun:null }},
+  ];
+
+  // ─── 유틸 ─────────────────────────────────────────────
+  const DAYS = ["sun","mon","tue","wed","thu","fri","sat"];
+
+  function getKSTNow() {
+    const now = new Date();
+    const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+    const day = DAYS[kst.getUTCDay()];
+    const h = String(kst.getUTCHours()).padStart(2,"0");
+    const m = String(kst.getUTCMinutes()).padStart(2,"0");
+    return { day, timeStr: `${h}:${m}` };
+  }
+
+  function toMin(t) {
+    const [h, m] = t.split(":").map(Number);
+    return h * 60 + m;
+  }
+
+  function getStatus(hours, day, timeStr) {
+    const dh = hours[day];
+    if (!dh) return "영업종료";
+    const now = toMin(timeStr);
+    if (now < toMin(dh.open) || now >= toMin(dh.close)) return "영업종료";
+    if (dh.break_start && dh.break_end && now >= toMin(dh.break_start) && now < toMin(dh.break_end))
+      return "브레이크타임";
+    return "영업중";
+  }
+
+  function weightedShuffle(items) {
+    return [...items]
+      .map(r => ({ r, s: Math.random() * r.weight }))
+      .sort((a, b) => b.s - a.s)
+      .map(x => x.r);
+  }
+
+  // ─── 상태 ─────────────────────────────────────────────
+  let selectedCat = "전체";
+  let selectedStatus = "영업중";
+  let hasSearched = false;
+
+  // ─── 필터 버튼 스타일 ──────────────────────────────────
+  function updateFilterUI() {
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      const active = btn.dataset.cat === selectedCat;
+      btn.className = `filter-btn cat-btn px-3 py-1.5 rounded-full text-sm font-medium transition-all ${active ? "bg-orange-500 text-white shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`;
+    });
+    document.querySelectorAll(".sta-btn").forEach(btn => {
+      const active = btn.dataset.status === selectedStatus;
+      btn.className = `filter-btn sta-btn px-3 py-1.5 rounded-full text-sm font-medium transition-all ${active ? "bg-orange-500 text-white shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`;
+    });
+  }
+
+  // ─── 카드 HTML ─────────────────────────────────────────
+  const CAT_COLOR = { 한식:"bg-red-100 text-red-700", 양식:"bg-blue-100 text-blue-700", 중식:"bg-yellow-100 text-yellow-700", 일식:"bg-green-100 text-green-700", 기타:"bg-gray-100 text-gray-700" };
+  const STATUS_CFG = {
+    "영업중":      { label:"영업 중",      dot:"🟢", cls:"text-green-600" },
+    "브레이크타임":{ label:"브레이크타임", dot:"🟡", cls:"text-yellow-600" },
+    "영업종료":    { label:"영업 종료",    dot:"🔴", cls:"text-red-500" },
+  };
+
+  function cardHTML(r, dh) {
+    const sc = STATUS_CFG[r.status];
+    const cc = CAT_COLOR[r.category] || CAT_COLOR["기타"];
+    const hoursStr = dh ? `${dh.open} ~ ${dh.close}` : "휴무";
+    const breakStr = dh?.break_start ? `${dh.break_start} ~ ${dh.break_end}` : null;
+    const imgSrc = r.image_url || "";
+    const placeholder = `<div class="w-full h-full flex flex-col items-center justify-center gap-2 text-gray-400"><span class="text-4xl">🍴</span><span class="text-sm">${r.name}</span></div>`;
+
+    return `
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200 flex flex-col">
+      <div class="relative w-full bg-gray-100" style="aspect-ratio:16/9">
+        ${imgSrc
+          ? `<img src="${imgSrc}" alt="${r.name}" class="w-full h-full object-cover"
+               onerror="this.parentElement.innerHTML='${placeholder.replace(/'/g,"&apos;")}'"/>`
+          : placeholder}
+      </div>
+      <div class="p-4 flex flex-col gap-2 flex-1">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-bold text-gray-900 text-base leading-tight">${r.name}</h3>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${cc}">${r.category}</span>
+        </div>
+        <p class="text-sm font-semibold ${sc.cls}">${sc.dot} ${sc.label}</p>
+        <div class="text-xs text-gray-500 space-y-0.5 mt-auto pt-2 border-t border-gray-50">
+          <p><span class="font-medium text-gray-600">오늘 영업 </span>${hoursStr}</p>
+          ${breakStr ? `<p><span class="font-medium text-gray-600">브레이크 </span>${breakStr}</p>` : ""}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function skeletonHTML() {
+    return `
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden skeleton">
+      <div class="w-full bg-gray-200" style="aspect-ratio:16/9"></div>
+      <div class="p-4 space-y-3">
+        <div class="flex justify-between gap-2">
+          <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+          <div class="h-4 bg-gray-200 rounded w-12"></div>
+        </div>
+        <div class="h-3 bg-gray-200 rounded w-1/3"></div>
+        <div class="pt-2 border-t border-gray-50">
+          <div class="h-3 bg-gray-200 rounded w-1/2"></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ─── 추천 로직 ─────────────────────────────────────────
+  function recommend() {
+    const section = document.getElementById("resultsSection");
+    const grid    = document.getElementById("cardGrid");
+    const header  = document.getElementById("resultHeader");
+    const empty   = document.getElementById("emptyMsg");
+    const btn     = document.getElementById("recommendBtn");
+
+    hasSearched = true;
+    section.classList.remove("hidden");
+    empty.classList.add("hidden");
+    header.innerHTML = "";
+    btn.disabled = true;
+    btn.innerHTML = `<span class="text-2xl">🍽️</span>추천 중...`;
+
+    // 스켈레톤 표시
+    grid.innerHTML = Array(6).fill(skeletonHTML()).join("");
+
+    setTimeout(() => {
+      const { day, timeStr } = getKSTNow();
+
+      let list = RESTAURANTS.map(r => {
+        const dh = r.hours[day] || null;
+        return { ...r, status: getStatus(r.hours, day, timeStr), today_hours: dh };
+      });
+
+      if (selectedCat !== "전체") list = list.filter(r => r.category === selectedCat);
+      if (selectedStatus === "영업중") list = list.filter(r => r.status === "영업중");
+
+      list = weightedShuffle(list);
+
+      btn.disabled = false;
+      btn.innerHTML = `<span class="text-2xl">🍽️</span>추천받기`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        document.getElementById("emptyText").textContent =
+          selectedStatus === "영업중"
+            ? "지금 영업 중인 식당이 없어요. '전체'로 바꿔보세요."
+            : "해당 카테고리의 식당이 없어요.";
+        return;
+      }
+
+      header.innerHTML = `
+        <h2 class="text-lg font-bold text-gray-800">${list.length}개 맛집을 찾았어요</h2>
+        <span class="text-xs bg-orange-100 text-orange-600 font-semibold px-2 py-0.5 rounded-full">
+          ${selectedCat !== "전체" ? selectedCat : "전체"} · ${selectedStatus}
+        </span>`;
+
+      grid.innerHTML = list.map(r => cardHTML(r, r.today_hours)).join("");
+
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 600); // 스켈레톤 잠깐 보여주기
+  }
+
+  // ─── 이벤트 ─────────────────────────────────────────────
+  document.getElementById("recommendBtn").addEventListener("click", recommend);
+
+  document.querySelectorAll(".cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedCat = btn.dataset.cat;
+      updateFilterUI();
+      if (hasSearched) recommend();
+    });
+  });
+
+  document.querySelectorAll(".sta-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedStatus = btn.dataset.status;
+      updateFilterUI();
+      if (hasSearched) recommend();
+    });
+  });
+
+  updateFilterUI();
+  </script>
 </body>
 </html>
